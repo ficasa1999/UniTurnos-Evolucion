@@ -1,9 +1,20 @@
+﻿namespace UniTurnos_II.FactoryCitas
 {
-  "solution": {
-    "path": "..\\..\\Desktop\\UniTurnos II\\UniTurnos II.slnx",
-    "projects": [
-      "..\\UniTurnos.Tests\\UniTurnos.Tests.csproj",
-      "UniTurnos II.csproj"
-    ]
-  }
+    public class CitaRepositoryMemoria : ICitaRepository
+    {
+        private readonly List<ICita> _citas = new List<ICita>();
+
+        public void Guardar(ICita cita)
+        {
+            if (cita == null)
+                throw new ArgumentNullException(nameof(cita), "No se puede guardar una cita nula.");
+
+            _citas.Add(cita);
+        }
+
+        public IReadOnlyList<ICita> ObtenerTodas()
+        {
+            return _citas.AsReadOnly();
+        }
+    }
 }
